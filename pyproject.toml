@@ -10,12 +10,23 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 keywords = ["cocapn", "fleet"]
+dependencies = [
+  "flux-isa @ git+https://github.com/SuperInstance/flux-isa.git@0d8ad93deafcbf783196ba656a02f698a73f24fc",
+]
 
 [project.scripts]
 flux_plato_bridge = "bridge:main"
+
+[tool.hatch.metadata]
+# flux-isa lives in a sibling repository and is not on PyPI, so it has to be
+# referenced directly; hatchling requires this opt-in for VCS dependencies.
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 include = [
   "bridge.py",
   "__main__.py"
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
