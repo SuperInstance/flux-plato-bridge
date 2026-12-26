@@ -9,7 +9,7 @@ The bridge enables:
 - Bidirectional sync between computation and knowledge
 
 Usage:
-    from flux_plato_bridge import FluxPlatoBridge
+    from bridge import FluxPlatoBridge
     
     bridge = FluxPlatoBridge()
     
@@ -174,10 +174,11 @@ class FluxPlatoBridge:
         except:
             return False
 
-def demo():
+def demo(bridge=None):
     print("=== FLUX↔PLATO Bridge Demo ===\n")
     
-    bridge = FluxPlatoBridge()
+    if bridge is None:
+        bridge = FluxPlatoBridge()
     
     # Create a sample tile
     tile = TileContext(
@@ -216,5 +217,11 @@ def demo():
         ok = bridge.write_tile("flux_bridge", "FLUX execution result", "Completed 5 steps")
         print(f"   Write success: {ok}")
 
-if __name__ == "__main__":
+
+def main():
+    """Console-script entry point (``flux_plato_bridge``)."""
     demo()
+
+
+if __name__ == "__main__":
+    main()

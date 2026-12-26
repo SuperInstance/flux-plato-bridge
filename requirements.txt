@@ -1,1 +1,8 @@
-flux-isa
+# flux-isa is the FLUX ISA reference implementation (encoder / decoder / reference
+# VM) that flux-plato-bridge builds on.  It is not published on PyPI, so the bare
+# name "flux-isa" cannot be resolved by pip -- install it straight from its
+# canonical repository instead, pinned to a known-good commit.
+#
+# To bump the pin, take the current main commit of SuperInstance/flux-isa:
+#   git ls-remote https://github.com/SuperInstance/flux-isa.git refs/heads/main
+flux-isa @ git+https://github.com/SuperInstance/flux-isa.git@0d8ad93deafcbf783196ba656a02f698a73f24fc
