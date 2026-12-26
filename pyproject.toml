@@ -13,3 +13,9 @@ keywords = ["cocapn", "fleet"]
 
 [project.scripts]
 flux_plato_bridge = "bridge:main"
+
+[tool.hatch.build.targets.wheel]
+include = [
+  "bridge.py",
+  "__main__.py"
+]
